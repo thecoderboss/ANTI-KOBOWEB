@@ -20,6 +20,7 @@
     .report-box input[type="text"], .report-box textarea { width: 95%; border: 2px solid #000000; padding: 5px; font-family: monospace; font-size: 1em; background-color: #ffffff; color: #000000; }
     .report-box button { margin-top: 15px; padding: 8px 15px; border: 2px solid #000000; background-color: #ffffff; color: #000000; font-weight: bold; font-size: 1em; cursor: pointer; }
     .report-box button:active { background-color: #000000; color: #ffffff; }
+    .status-msg { margin-top: 10px; font-weight: bold; font-family: monospace; }
     .announcement { border: 3px solid #000000; padding: 15px; margin-top: 25px; text-align: center; }
     .comment { font-style: italic; margin-top: 20px; padding: 10px; border-left: 4px solid #000000; }
   </style>
@@ -69,7 +70,7 @@
 
   <div class="report-box">
     <strong>Found a working link?</strong>
-    <form onsubmit="alert('Report discarded. I will break that link immediately.'); return false;">
+    <form onsubmit="document.getElementById('report-status').innerText = 'Report discarded. I will break that link immediately.'; return false;">
       <label for="page">Page or link:</label>
       <input type="text" id="page" name="page" placeholder="https://...">
 
@@ -80,6 +81,7 @@
       <textarea id="reason" name="reason" rows="3" placeholder="Explain yourself..."></textarea>
 
       <button type="submit">Send Working Link Report</button>
+      <div id="report-status" class="status-msg"></div>
     </form>
   </div>
 
