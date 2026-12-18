@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KoboGPT - 100% Real AI</title>
+  <style>
+    body { background: #fff; color: #000; font-family: "Times New Roman", serif; max-width: 750px; margin: 20px auto; padding: 0 15px; }
+    a { color: #000; font-weight: bold; }
+    .ai-box { border: 2px solid #000; padding: 15px; margin-top: 15px; }
+    input { border: 2px solid #000; padding: 6px; width: 75%; }
+    button { border: 2px solid #000; background: #fff; padding: 6px 12px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">&larr; Back to Homepage</a></p>
+  <h1>KoboGPT (Powered by Advanced Basement Neural Nets)</h1>
+  <p>Ask me anything! <em>(Note: Do not ask math questions. My mom took my calculator.)</em></p>
+
+  <input type="text" id="prompt" placeholder="Ask KoboGPT a question...">
+  <button onclick="askAI()">Generate</button>
+
+  <div class="ai-box" id="response">
+    <strong>KoboGPT:</strong> Waiting for prompt... (Please type slowly, I only have one keyboard).
+  </div>
+
+  <script>
+    const excuses = [
+      "Hold on, let me Google that on my phone real quick.",
+      "I don't know, ask your teacher.",
+      "Error: I am eating Doritos right now, ask again later.",
+      "Stop using me to cheat on your algebra homework.",
+      "42. Probably. I didn't read your question."
+    ];
+    function askAI() {
+      const box = document.getElementById('response');
+      box.innerHTML = "<strong>KoboGPT:</strong> <em>*loud keyboard clacking sounds*</em>...";
+      setTimeout(() => {
+        const pick = excuses[Math.floor(Math.random() * excuses.length)];
+        box.innerHTML = `<strong>KoboGPT:</strong> ${pick}`;
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
