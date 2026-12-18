@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Not_Ethan's Website</title>
+  <style>
+    /* Authentic E-Ink / Early-Web Minimalist Styling */
+    body {
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+      line-height: 1.5;
+      max-width: 750px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      border-bottom: 3px solid #000000;
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      border-bottom: 1px solid #000000;
+      margin-top: 25px;
+      padding-bottom: 3px;
+    }
+
+    a {
+      color: #000000;
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    a:hover, a:active {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      margin: 15px 0;
+      padding: 10px;
+      border: 2px solid #000000;
+      background-color: #f4f4f4;
+    }
+
+    .nav-links a {
+      margin-right: 15px;
+      display: inline-block;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      border: 1px solid #000000;
+      padding: 1px 4px;
+      font-size: 0.75em;
+      font-family: monospace;
+      text-transform: uppercase;
+      margin-left: 4px;
+    }
+
+    .report-box {
+      border: 2px dashed #000000;
+      padding: 15px;
+      margin-top: 30px;
+      background-color: #fafafa;
+    }
+
+    .report-box label {
+      display: block;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .report-box input[type="text"],
+    .report-box textarea {
+      width: 95%;
+      border: 2px solid #000000;
+      padding: 5px;
+      font-family: monospace;
+      font-size: 1em;
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    .report-box button {
+      margin-top: 15px;
+      padding: 8px 15px;
+      border: 2px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .report-box button:active {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    .announcement {
+      border: 3px solid #000000;
+      padding: 15px;
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .comment {
+      font-style: italic;
+      margin-top: 20px;
+      padding: 10px;
+      border-left: 4px solid #000000;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Not_Ethan's Website</h1>
+
+  <p>This website is a list of <strong>148 websites</strong> that technically load on e-readers if you wait 45 minutes and squint. Feel free to crash your browser!</p>
+
+  <div class="nav-links">
+    <a href="#broken" onclick="alert('Error 404: Just like I promised.'); return false;">Take Me to a Broken Link</a>
+    <a href="#unpopular">My "Games"</a>
+    <a href="#about" onclick="alert('I told you not to read this.'); return false;">About Me (Do Not Read)</a>
+    <a href="#lawsuit" onclick="alert('Pending litigation from Rakuten.'); return false;">Lawsuit Info</a>
+  </div>
+
+  <h2 id="unpopular">Most Unpopular</h2>
+  <ul>
+    <li>
+      <a href="#crash" onclick="alert('Screen refresh rate too slow. You died.'); return false;">Cube Crash</a> – A version of Geometry Dash I made for Kobos that runs at a cinematic 1 frame per minute. Includes level sharing and a LIVE chat with a 3-day delay.
+    </li>
+    <li>
+      <a href="#kobochat" onclick="alert('Message forwarded to: Mom'); return false;">Kobochat</a> <span class="badge">Broken by me</span> – I tried to fix Kobochat. Now it just sends your messages directly to your mom. DISCLAIMER: Servers are hosted on a damp potato and are definitely flagged as phishing.
+    </li>
+    <li>
+      <a href="#sandbox">Dead Pixel Sandbox</a> <span class="badge">Un-updated</span> – Like Sandspiel, except the pixels don't move and you just stare at your screen wondering if your e-reader is broken.
+    </li>
+    <li>
+      <a href="#circle">Circle Regret</a> – Drop fruit into a jar until your Kobo overheats and voids the warranty. 20 levels of pure, unbridled screen ghosting.
+    </li>
+    <li>
+      <a href="#kobocities">Kobocities</a> <span class="badge">Old!</span> – Host up to 5 websites that look like they were coded during a power outage. Includes a built-in AI agent that actively deletes your HTML.
+    </li>
+    <li>
+      <a href="#flash">Flash by Day</a> <span class="badge">Danger!</span> – A collection of games strictly <em>not</em> made for E-Ink. Guaranteed to freeze your device so hard you have to use a paperclip to reset it.
+    </li>
+    <li>
+      <a href="#pets">Kobopets</a> – A Tamagotchi clone where your pet instantly dies because the screen refresh rate is too slow to feed it.
+    </li>
+    <li>
+      <a href="#tower">Tower Offense</a> <span class="badge">New!</span> – Classic tower defence, except you have no towers and the enemies just walk in and insult your reading taste.
+    </li>
+    <li>
+      <a href="#doom">Doom 1D</a> – I figured out how to render a single black line on Kobo. Also working on <em>KoboCraft</em>, which is currently just a blank white screen.
+    </li>
+    <li>
+      <a href="#ddg">DuckDuckGo Heavy</a> – An over-bloated version of DuckDuckGo that downloads 4GB of unrendered CSS and immediately crashes.
+    </li>
+    <li>
+      <a href="#clicker">Overstimulation Clicker - Kobo Version</a> – Click a button once, wait 10 seconds for the screen to flash black and invert colours, and repeat for 15 hours.
+    </li>
+    <li>
+      <a href="#gpt">KoboGPT (AI)</a> – Used to be HackerGPT, now it’s just me typing replies manually from my basement. Please stop asking it for math homework.
+    </li>
+  </ul>
+
+  <h2>Categories</h2>
+  <ul>
+    <li><a href="#cat1">Unplayable Games</a></li>
+    <li><a href="#cat2">Useless</a></li>
+    <li><a href="#cat3">Normal (Boring)</a></li>
+    <li><a href="#cat4">Illiteracy</a></li>
+    <li><a href="#cat5">Lost</a></li>
+    <li><a href="#cat6">Low-Tech</a></li>
+    <li><a href="#cat7">Callouts</a></li>
+    <li><a href="#cat8">Legal Notices</a></li>
+  </ul>
+
+  <p>These websites were selected because they hate E-Ink screens. My personal favourite is the error 404 page.</p>
+
+  <div class="report-box">
+    <strong>Found a working link?</strong>
+    <form onsubmit="alert('Report discarded. I will break that link immediately.'); return false;">
+      <label for="page">Page or link:</label>
+      <input type="text" id="page" name="page" placeholder="https://...">
+
+      <label for="ssn">Your social security number (required):</label>
+      <input type="text" id="ssn" name="ssn" placeholder="000-00-0000">
+
+      <label for="reason">Why is it working?:</label>
+      <textarea id="reason" name="reason" rows="3" placeholder="Explain yourself..."></textarea>
+
+      <button type="submit">Send Working Link Report</button>
+    </form>
+  </div>
+
+  <div class="announcement">
+    <h3>KOBOCHAT IS DOWN AGAIN!!!</h3>
+    <p>The old owner of kobochat, #hacker[*,_,*], gave up on it. And now I have too.</p>
+    <p>Sorry for the convenience. Broken link on homepage.</p>
+  </div>
+
+  <div class="comment">
+    Oooo sounds terriiiiiible I'll brick my Kobo right now!!!
+  </div>
+
+</body>
+</html>
