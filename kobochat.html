@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kobochat - Definitely Not Phishing</title>
+  <style>
+    body { background: #fff; color: #000; font-family: monospace; max-width: 750px; margin: 20px auto; padding: 0 15px; }
+    a { color: #000; font-weight: bold; }
+    .chat-window { border: 2px solid #000; height: 220px; padding: 10px; overflow-y: scroll; margin-bottom: 10px; }
+    input { border: 2px solid #000; padding: 5px; width: 70%; font-family: monospace; }
+    button { border: 2px solid #000; background: #fff; padding: 5px 10px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <p><a href="index.html">&larr; Escape</a></p>
+  <h1>Kobochat v0.001 (Unstable)</h1>
+  <p><em>Warning: Your browser flagged this page as a scam. Ignore it!</em></p>
+
+  <div class="chat-window" id="chat">
+    <p><strong>[System]:</strong> Connected to damp_potato_server_01...</p>
+    <p><strong>#hacker[*,_,*]:</strong> I quit. Don't ping me.</p>
+    <p><strong>Not_Ethan:</strong> guys how do i center a div</p>
+    <p><strong>Mom:</strong> Ethan get off your Kobo and eat dinner.</p>
+  </div>
+
+  <input type="text" id="msg" placeholder="Type message to send to your mom...">
+  <button onclick="sendMsg()">Send</button>
+
+  <script>
+    function sendMsg() {
+      const input = document.getElementById('msg');
+      if (!input.value) return;
+      const chat = document.getElementById('chat');
+      chat.innerHTML += `<p><strong>You (Forwarded to Mom):</strong> ${input.value}</p>`;
+      chat.innerHTML += `<p><strong>[System Error]:</strong> Server caught fire. Reconnecting in 48 hours...</p>`;
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
