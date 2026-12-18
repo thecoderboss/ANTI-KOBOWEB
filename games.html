@@ -5,78 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My "Games" - Not_Ethan's Website</title>
   <style>
-    * { box-sizing: border-box; }
-    body { background-color: #ffffff; color: #000000; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; max-width: 800px; margin: 0 auto; padding: 20px 16px 40px 16px; }
-    header { text-align: center; margin-bottom: 24px; }
-    h1 { font-size: 2rem; margin: 0 0 8px 0; font-weight: bold; }
-    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
-    .top-nav a, .btn { display: inline-block; padding: 8px 14px; border: 2px solid #000000; border-radius: 6px; background-color: #ffffff; color: #000000; text-decoration: none; font-weight: bold; font-size: 0.95rem; cursor: pointer; }
-    .top-nav a:hover, .btn:hover { background-color: #000000; color: #ffffff; }
-    h2 { font-size: 1.4rem; border-bottom: 2px solid #000000; padding-bottom: 4px; margin-top: 28px; margin-bottom: 14px; }
-    .site-item { border: 1.5px solid #000000; border-radius: 6px; padding: 14px; margin-bottom: 14px; }
-    .canvas-box { border: 2px solid #000000; height: 140px; display: flex; align-items: center; justify-content: center; margin: 12px 0; }
-    .dead-pixel { width: 4px; height: 4px; background: #000000; }
+    body { background: #fff; color: #000; font-family: "Times New Roman", serif; max-width: 750px; margin: 20px auto; padding: 0 15px; line-height: 1.5; }
+    h1 { border-bottom: 3px solid #000; }
+    a { color: #000; font-weight: bold; }
+    .game-box { border: 2px solid #000; padding: 15px; margin: 20px 0; }
+    button { border: 2px solid #000; background: #fff; color: #000; font-weight: bold; padding: 8px 12px; cursor: pointer; }
+    button:active { background: #000; color: #fff; }
+    .dead-pixel { display: inline-block; width: 4px; height: 4px; background: #000; margin: 45px; }
   </style>
 </head>
 <body>
+  <p><a href="index.html">&larr; Back to Homepage (If your browser hasn't frozen)</a></p>
+  <h1>My "Games"</h1>
+  <p>All of these were coded in 4 minutes using a calculator and spite.</p>
 
-  <header>
-    <h1>Not_Ethan's Website</h1>
-    <nav class="top-nav">
-      <a href="index.html">Home</a>
-      <a href="404.html">Take Me to a Broken Link</a>
-      <a href="games.html">My "Games"</a>
-      <a href="about.html">About Me (Do Not Read)</a>
-      <a href="lawsuit.html">Lawsuit Info</a>
-    </nav>
-  </header>
-
-  <main>
-    <h2>My "Games"</h2>
-    <p>All of these were coded in 4 minutes using a calculator and spite.</p>
-
-    <div class="site-item">
-      <h3 style="margin-top:0;">Overstimulation Clicker (Kobo Edition)</h3>
-      <p>Click the button to simulate an authentic E-Ink full-screen refresh.</p>
-      <p><strong>Clicks:</strong> <span id="click-count">0</span> / 1,000,000 (Hard Mode)</p>
-      <button class="btn" onclick="einkFlash()">Click Me</button>
+  <div class="game-box" id="cubedash">
+    <h2>Cube Crash</h2>
+    <p><strong>Current Frame:</strong> 1 / 14,400 (Next frame renders in 58 seconds)</p>
+    <div style="border: 1px solid #000; padding: 20px; text-align: center; font-family: monospace; margin-bottom: 10px;">
+      [ &Delta; ] ---------------- [ &square; ]
     </div>
+    <button onclick="alert('Input registered! You will jump in 3 to 5 business days.')">Jump</button>
+  </div>
 
-    <div class="site-item">
-      <h3 style="margin-top:0;">Dead Pixel Sandbox</h3>
-      <p>Interactive physics simulation below. Drag the pixel with your mind.</p>
-      <div class="canvas-box">
-        <div class="dead-pixel"></div>
-      </div>
-    </div>
+  <div class="game-box" id="clicker">
+    <h2>Overstimulation Clicker (Kobo Edition)</h2>
+    <p>Click the button to simulate an authentic E-Ink full-screen refresh.</p>
+    <p><strong>Clicks:</strong> <span id="count">0</span> / 1,000,000 (Hard Mode)</p>
+    <button onclick="einkFlash()">Click Me</button>
+  </div>
 
-    <div class="site-item">
-      <h3 style="margin-top:0;">Kobopets</h3>
-      <p><strong>Pet Name:</strong> Barnaby | <strong>Status:</strong> Deceased (Starved while page was loading)</p>
-      <button class="btn" onclick="alert('You cannot feed a ghost.')">Feed Berry</button>
-      <button class="btn" onclick="alert('Barnaby is already dead.')">Pet</button>
+  <div class="game-box" id="sandbox">
+    <h2>Dead Pixel Sandbox</h2>
+    <p>Interactive physics simulation below. Drag the pixel with your mind.</p>
+    <div style="border: 1px solid #000; height: 100px; text-align: center;">
+      <div class="dead-pixel"></div>
     </div>
+  </div>
 
-    <div class="site-item">
-      <h3 style="margin-top:0;">Tower Offense</h3>
-      <p>Wave 1 Enemy says: <em>"Seriously? You read Colleen Hoover on a $200 e-reader?"</em></p>
-      <button class="btn" onclick="alert('You have no towers. You lose.')">Build Tower ($999,999)</button>
-    </div>
-  </main>
+  <div class="game-box" id="circle">
+    <h2>Circle Regret</h2>
+    <p><strong>Score:</strong> 0 | <strong>Ghosting Level:</strong> 98%</p>
+    <button onclick="alert('Fruit dropped. Your screen is now permanently stained with a watermelon outline.')">Drop Fruit</button>
+  </div>
+
+  <div class="game-box" id="flash">
+    <h2>Flash by Day</h2>
+    <p>Warning: Adobe Flash Player died in 2020 and your e-reader never had it.</p>
+    <button onclick="alert('Error: Plugin crashed. Please locate a paperclip.')">Launch Heavy 3D Flash Game</button>
+  </div>
+
+  <div class="game-box" id="pets">
+    <h2>Kobopets</h2>
+    <p><strong>Pet Name:</strong> Barnaby</p>
+    <p><strong>Status:</strong> Deceased (Starved while page was loading)</p>
+    <button onclick="alert('You cannot feed a ghost.')">Feed Berry</button>
+    <button onclick="alert('Barnaby is already dead.')">Pet</button>
+  </div>
+
+  <div class="game-box" id="tower">
+    <h2>Tower Offense</h2>
+    <p>Wave 1 Enemy says: <em>"Seriously? You read Colleen Hoover on a $200 e-reader?"</em></p>
+    <button onclick="alert('You have no towers. You lose.')">Build Tower ($999,999)</button>
+  </div>
 
   <script>
     let clicks = 0;
     function einkFlash() {
       clicks++;
-      document.getElementById('click-count').innerText = clicks;
-      document.body.style.backgroundColor = '#000000';
-      document.body.style.color = '#ffffff';
+      document.getElementById('count').innerText = clicks;
+      document.body.style.backgroundColor = '#000';
+      document.body.style.color = '#fff';
       setTimeout(() => {
-        document.body.style.backgroundColor = '#ffffff';
-        document.body.style.color = '#000000';
-      }, 300);
+        document.body.style.backgroundColor = '#fff';
+        document.body.style.color = '#000';
+      }, 350);
     }
   </script>
-
 </body>
 </html>
