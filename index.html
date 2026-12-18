@@ -5,101 +5,179 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home - Not_Ethan's Website</title>
   <style>
-    body {
-      background-color: #ffffff;
-      color: #000000;
-      font-family: "Times New Roman", Times, serif;
-      line-height: 1.5;
-      max-width: 750px;
-      margin: 20px auto;
-      padding: 0 15px;
-    }
-    h1 { font-size: 2.2em; border-bottom: 3px solid #000000; padding-bottom: 5px; margin-bottom: 10px; }
-    h2 { font-size: 1.5em; border-bottom: 1px solid #000000; margin-top: 25px; padding-bottom: 3px; }
-    a { color: #000000; text-decoration: underline; font-weight: bold; }
-    a:hover, a:active { background-color: #000000; color: #ffffff; }
-    .nav-links { margin: 15px 0; padding: 10px; border: 2px solid #000000; background-color: #f4f4f4; }
-    .nav-links a { margin-right: 15px; display: inline-block; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 12px; }
-    .badge { border: 1px solid #000000; padding: 1px 4px; font-size: 0.75em; font-family: monospace; text-transform: uppercase; margin-left: 4px; }
-    .report-box { border: 2px dashed #000000; padding: 15px; margin-top: 30px; background-color: #fafafa; }
-    .report-box label { display: block; font-weight: bold; margin-top: 10px; }
-    .report-box input[type="text"], .report-box textarea { width: 95%; border: 2px solid #000000; padding: 5px; font-family: monospace; font-size: 1em; background-color: #ffffff; color: #000000; }
-    .report-box button { margin-top: 15px; padding: 8px 15px; border: 2px solid #000000; background-color: #ffffff; color: #000000; font-weight: bold; font-size: 1em; cursor: pointer; }
-    .report-box button:active { background-color: #000000; color: #ffffff; }
-    .announcement { border: 3px solid #000000; padding: 15px; margin-top: 25px; text-align: center; }
-    .comment { font-style: italic; margin-top: 20px; padding: 10px; border-left: 4px solid #000000; }
+    * { box-sizing: border-box; }
+    body { background-color: #ffffff; color: #000000; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; max-width: 800px; margin: 0 auto; padding: 20px 16px 40px 16px; }
+    header { text-align: center; margin-bottom: 24px; }
+    h1 { font-size: 2rem; margin: 0 0 8px 0; font-weight: bold; }
+    .subtitle { font-size: 1rem; margin: 0 0 18px 0; }
+    .top-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px; }
+    .top-nav a, .btn { display: inline-block; padding: 8px 14px; border: 2px solid #000000; border-radius: 6px; background-color: #ffffff; color: #000000; text-decoration: none; font-weight: bold; font-size: 0.95rem; cursor: pointer; }
+    .top-nav a:hover, .top-nav a:active, .btn:hover, .btn:active { background-color: #000000; color: #ffffff; }
+    h2 { font-size: 1.4rem; border-bottom: 2px solid #000000; padding-bottom: 4px; margin-top: 28px; margin-bottom: 14px; }
+    .site-list { list-style: none; padding: 0; margin: 0; }
+    .site-item { border: 1.5px solid #000000; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; background-color: #ffffff; }
+    .site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .site-header a { font-size: 1.1rem; font-weight: bold; color: #000000; text-decoration: underline; }
+    .site-header a:hover { background-color: #000000; color: #ffffff; }
+    .badge { display: inline-block; font-size: 0.75rem; font-weight: bold; padding: 2px 6px; border: 1.5px solid #000000; border-radius: 4px; background-color: #eeeeee; }
+    .badge-dark { background-color: #000000; color: #ffffff; }
+    .site-desc { margin: 0; font-size: 0.95rem; }
+    .category-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .category-grid a { padding: 6px 12px; border: 1.5px solid #000000; border-radius: 20px; color: #000000; text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+    .category-grid a:hover { background-color: #000000; color: #ffffff; }
+    .box-panel { border: 2px solid #000000; border-radius: 8px; padding: 16px; margin-top: 24px; background-color: #fafafa; }
+    .box-panel h3 { margin-top: 0; margin-bottom: 10px; }
+    label { display: block; font-weight: bold; font-size: 0.9rem; margin-top: 10px; margin-bottom: 4px; }
+    input[type="text"], textarea { width: 100%; padding: 8px; border: 1.5px solid #000000; border-radius: 4px; font-family: inherit; font-size: 0.95rem; background-color: #ffffff; color: #000000; }
+    .update-box { border: 2px solid #000000; border-radius: 8px; padding: 16px; margin-top: 24px; text-align: center; }
+    .update-box h3 { margin: 0 0 8px 0; font-size: 1.25rem; }
+    .guestbook-quote { margin-top: 20px; padding: 12px 16px; border-left: 4px solid #000000; background-color: #f4f4f4; font-style: italic; }
   </style>
 </head>
 <body>
 
-  <h1>Not_Ethan's Website</h1>
+  <header>
+    <h1>Not_Ethan's Website</h1>
+    <p class="subtitle">This website is a list of <strong>148 websites</strong> that technically load on e-readers if you wait 45 minutes and squint. Feel free to crash your browser!</p>
 
-  <p>This website is a list of <strong>148 websites</strong> that technically load on e-readers if you wait 45 minutes and squint. Feel free to crash your browser!</p>
+    <nav class="top-nav">
+      <a href="404.html">Take Me to a Broken Link</a>
+      <a href="games.html">My "Games"</a>
+      <a href="about.html">About Me (Do Not Read)</a>
+      <a href="lawsuit.html">Lawsuit Info</a>
+    </nav>
+  </header>
 
-  <div class="nav-links">
-    <a href="404.html">Take Me to a Broken Link</a>
-    <a href="games.html">My "Games"</a>
-    <a href="about.html">About Me (Do Not Read)</a>
-    <a href="lawsuit.html">Lawsuit Info</a>
-  </div>
+  <main>
+    <h2>Most Unpopular</h2>
+    <ul class="site-list">
+      <li class="site-item">
+        <div class="site-header">
+          <a href="games.html">Cube Crash</a>
+          <span class="badge">Servers are down, mostly</span>
+        </div>
+        <p class="site-desc">A version of Geometry Dash I made specifically for Kobos that runs at a cinematic 1 frame per minute. Also includes level sharing and a LIVE chat with a 3-day delay.</p>
+      </li>
 
-  <h2>Most Unpopular</h2>
-  <ul>
-    <li><a href="games.html#crash">Cube Crash</a> – A version of Geometry Dash I made for Kobos that runs at a cinematic 1 frame per minute. Includes level sharing and a LIVE chat with a 3-day delay.</li>
-    <li><a href="kobochat.html">Kobochat</a> <span class="badge">Broken by me</span> – I tried to fix Kobochat. Now it just sends your messages directly to your mom. DISCLAIMER: Servers are hosted on a damp potato and are definitely flagged as phishing.</li>
-    <li><a href="games.html#sandbox">Dead Pixel Sandbox</a> <span class="badge">Un-updated</span> – Like Sandspiel, except the pixels don't move and you just stare at your screen wondering if your e-reader is broken.</li>
-    <li><a href="games.html#circle">Circle Regret</a> – Drop fruit into a jar until your Kobo overheats and voids the warranty. 20 levels of pure, unbridled screen ghosting.</li>
-    <li><a href="404.html">Kobocities</a> <span class="badge">Old!</span> – Host up to 5 websites that look like they were coded during a power outage. Includes a built-in AI agent that actively deletes your HTML.</li>
-    <li><a href="games.html#flash">Flash by Day</a> <span class="badge">Danger!</span> – A collection of games strictly <em>not</em> made for E-Ink. Guaranteed to freeze your device so hard you have to use a paperclip to reset it.</li>
-    <li><a href="games.html#pets">Kobopets</a> – A Tamagotchi clone where your pet instantly dies because the screen refresh rate is too slow to feed it.</li>
-    <li><a href="games.html#tower">Tower Offense</a> <span class="badge">New!</span> – Classic tower defence, except you have no towers and the enemies just walk in and insult your reading taste.</li>
-    <li><a href="minecraft.html">Doom 1D & KoboCraft</a> – I figured out how to render a single black line on Kobo. Also working on <em>KoboCraft</em>, which is currently just a blank white screen.</li>
-    <li><a href="404.html">DuckDuckGo Heavy</a> – An over-bloated version of DuckDuckGo that downloads 4GB of unrendered CSS and immediately crashes.</li>
-    <li><a href="games.html#clicker">Overstimulation Clicker - Kobo Version</a> – Click a button once, wait 10 seconds for the screen to flash black and invert colours, and repeat for 15 hours.</li>
-    <li><a href="kobogpt.html">KoboGPT (AI)</a> – Used to be HackerGPT, now it’s just me typing replies manually from my basement. Please stop asking it for math homework.</li>
-  </ul>
+      <li class="site-item">
+        <div class="site-header">
+          <a href="kobochat.html">Kobochat</a>
+          <span class="badge badge-dark">Broken by me</span>
+        </div>
+        <p class="site-desc">I tried to fix Kobochat. Now it just sends your messages directly to your mom. DISCLAIMER: Servers are hosted on a damp potato and are definitely flagged as phishing.</p>
+      </li>
 
-  <h2>Categories</h2>
-  <ul>
-    <li><a href="games.html">Unplayable Games</a></li>
-    <li><a href="categories.html#useless">Useless</a></li>
-    <li><a href="categories.html#boring">Normal (Boring)</a></li>
-    <li><a href="categories.html#illiteracy">Illiteracy</a></li>
-    <li><a href="404.html">Lost</a></li>
-    <li><a href="categories.html#lowtech">Low-Tech</a></li>
-    <li><a href="categories.html#callouts">Callouts</a></li>
-    <li><a href="lawsuit.html">Legal Notices</a></li>
-  </ul>
+      <li class="site-item">
+        <div class="site-header">
+          <a href="games.html">Dead Pixel Sandbox</a>
+          <span class="badge">Un-updated!</span>
+        </div>
+        <p class="site-desc">An element pixel sandbox, except the pixels don't move and you just stare at your screen wondering if your e-reader is broken.</p>
+      </li>
 
-  <p>These websites were selected because they hate E-Ink screens. My personal favourite is the <a href="404.html">error 404 page</a>.</p>
+      <li class="site-item">
+        <div class="site-header">
+          <a href="games.html">Circle Regret</a>
+          <span class="badge">Old!</span>
+        </div>
+        <p class="site-desc">It's that game where you drop fruit into a jar until your Kobo overheats and voids the warranty. 20 levels of pure, unbridled screen ghosting.</p>
+      </li>
 
-  <div class="report-box">
-    <strong>Found a working link?</strong>
-    <form onsubmit="alert('Report discarded. I will break that link immediately.'); return false;">
-      <label for="page">Page or link:</label>
-      <input type="text" id="page" name="page" placeholder="https://...">
+      <li class="site-item">
+        <div class="site-header">
+          <a href="404.html">Kobocities</a>
+          <span class="badge">Danger!</span>
+        </div>
+        <p class="site-desc">A site hosting platform heavily inspired by Neocities. Own up to 5 websites that look like they were coded during a power outage, with a built-in AI agent that actively deletes your HTML.</p>
+      </li>
 
-      <label for="ssn">Your social security number (required):</label>
-      <input type="text" id="ssn" name="ssn" placeholder="000-00-0000">
+      <li class="site-item">
+        <div class="site-header">
+          <a href="games.html">Flash by Day</a>
+          <span class="badge badge-dark">Bricks Kobo</span>
+        </div>
+        <p class="site-desc">A website with a collection of games strictly <em>not</em> made for Kobo. Guaranteed to freeze your device so hard you have to use a paperclip to reset it.</p>
+      </li>
 
-      <label for="reason">Why is it working?:</label>
-      <textarea id="reason" name="reason" rows="3" placeholder="Explain yourself..."></textarea>
+      <li class="site-item">
+        <div class="site-header">
+          <a href="games.html">Kobopets</a>
+          <span class="badge">Singleplayer dead world</span>
+        </div>
+        <p class="site-desc">A Tamagotchi-style game where your pet instantly dies because the screen refresh rate is too slow to feed it. Shoutout to Tech Terror for nothing.</p>
+      </li>
 
-      <button type="submit">Send Working Link Report</button>
-    </form>
-  </div>
+      <li class="site-item">
+        <div class="site-header">
+          <a href="minecraft.html">Doom 1D &amp; KoboCraft</a>
+        </div>
+        <p class="site-desc">I figured out how to render a single black line on Kobo. I am also working on <em>KoboCraft</em>, a Kobo-unfriendly Minecraft clone. See my lack of progress so far.</p>
+      </li>
 
-  <div class="announcement">
-    <h3>KOBOCHAT IS DOWN AGAIN!!!</h3>
-    <p>The old owner of kobochat, #hacker[*,_,*], gave up on it. And now I have too.</p>
-    <p>Sorry for the convenience. <a href="kobochat.html">Broken link here.</a></p>
-  </div>
+      <li class="site-item">
+        <div class="site-header">
+          <a href="404.html">DuckDuckGo Heavy</a>
+        </div>
+        <p class="site-desc">An over-bloated version of the DuckDuckGo search engine that downloads 4GB of unrendered CSS and immediately crashes.</p>
+      </li>
 
-  <div class="comment">
-    Oooo sounds terriiiiiible I'll brick my Kobo right now!!!
-  </div>
+      <li class="site-item">
+        <div class="site-header">
+          <a href="games.html">Overstimulation Clicker - Kobo Version</a>
+        </div>
+        <p class="site-desc">A clicker game. Click a button once, wait 10 seconds for the screen to flash black and invert colours, and repeat for 15 hours of playtime!</p>
+      </li>
+
+      <li class="site-item">
+        <div class="site-header">
+          <a href="kobogpt.html">KoboGPT (AI)</a>
+        </div>
+        <p class="site-desc">This used to be HackerGPT, now it's just me typing replies manually from my basement. Please stop asking it for math homework.</p>
+      </li>
+    </ul>
+
+    <h2>Categories</h2>
+    <div class="category-grid">
+      <a href="games.html">Unplayable Games</a>
+      <a href="categories.html">Useless</a>
+      <a href="categories.html">Normal (Boring)</a>
+      <a href="categories.html">Illiteracy</a>
+      <a href="404.html">Lost</a>
+      <a href="categories.html">Low-Tech</a>
+      <a href="categories.html">Callouts</a>
+      <a href="games.html">My "Games"</a>
+      <a href="about.html">About Me</a>
+      <a href="lawsuit.html">Lawsuit Info</a>
+    </div>
+
+    <p>These websites were selected because they hate e-readers and E-Ink screens. My personal favourite is the <a href="404.html" style="color: #000; font-weight: bold;">error 404 page</a>.</p>
+
+    <div class="box-panel">
+      <h3>Found a working link?</h3>
+      <form onsubmit="alert('Report discarded. I will break that link immediately.'); return false;">
+        <label for="page">Page or link:</label>
+        <input type="text" id="page" placeholder="https://...">
+
+        <label for="ssn">Your social security number (required):</label>
+        <input type="text" id="ssn" placeholder="000-00-0000">
+
+        <label for="reason">Why is it working?</label>
+        <textarea id="reason" rows="3" placeholder="Explain yourself..."></textarea>
+
+        <button type="submit" class="btn" style="margin-top: 12px;">Send Working Link Report</button>
+      </form>
+    </div>
+
+    <div class="update-box">
+      <h3>1D GAME COMING SOON (MAYBE NEVER)</h3>
+      <p style="margin: 0 0 8px 0;">I figured out how to render a single pixel on Kobo, and I am already giving up. I released a Kobo-hostile version of Doom so far, and I am procrastinating on a Minecraft clone too! Both are broken on my website.</p>
+      <p style="margin: 0;"><strong>KOBOCHAT IS DOWN AGAIN!!!</strong> The old owner, #hacker[*,_,*], gave up on it. And now I have too.</p>
+    </div>
+
+    <div class="guestbook-quote">
+      Oooo sounds terriiiiiible I'll brick my Kobo right now!!!
+    </div>
+  </main>
 
 </body>
 </html>
