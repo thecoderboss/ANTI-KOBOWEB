@@ -9,6 +9,7 @@
     h1 { border-bottom: 3px solid #000; }
     h2 { border-bottom: 1px solid #000; margin-top: 25px; }
     a { color: #000; font-weight: bold; }
+    li { margin-bottom: 10px; }
   </style>
 </head>
 <body>
@@ -42,5 +43,18 @@
     <li>Shoutout to <strong>#hacker[*,_,*]</strong> for abandoning Kobochat and leaving me to deal with the angry emails.</li>
     <li>Shoutout to <strong>Rakuten</strong> for making a web browser that crashes when it sees a CSS gradient.</li>
   </ul>
+
+  <script>
+    window.onload = function() {
+      if (window.location.hash) {
+        var target = document.getElementById(window.location.hash.substring(1));
+        if (target) {
+          setTimeout(function() {
+            target.scrollIntoView();
+          }, 150);
+        }
+      }
+    };
+  </script>
 </body>
 </html>
