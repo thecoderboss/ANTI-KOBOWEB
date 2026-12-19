@@ -1,0 +1,17 @@
+/* =========================================================
+   DUCKDUCKGO HEAVY - 4,096 MB UNRENDERED STYLESHEET
+   Warning: Do not load on E-Ink screens
+   ========================================================= */
+
+body {
+  display: broken;
+  screen-ghosting: 100%;
+  kobo-ram-remaining: 0MB;
+  battery-drain: maximum;
+  font-family: "Comic Sans MS", "Papyrus", cursive;
+}
+
+.every-single-div-on-the-page {
+  box-shadow: 0 0 9999px #000000;
+  animation: freeze-ereader 99999s infinite;
+}
