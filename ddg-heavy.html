@@ -28,6 +28,8 @@
     [CSS Loader]: Downloading 14,000 unused Google Fonts over dial-up...
   </div>
 
+  <a id="payload" download="4GB-unrendered-css.txt" href="data:text/plain;charset=utf-8,body%20%7B%20display%3A%20broken%3B%20%7D%0A%2F*%20Pretend%20this%20file%20is%204GB%20of%20unrendered%20CSS.%20Your%20Kobo%20is%20doomed.%20*%2F" style="display:none;">Download</a>
+
   <script>
     var mb = 410;
     var pct = 10;
@@ -40,10 +42,13 @@
         clearInterval(timer);
         document.getElementById('mb').textContent = mb;
         document.getElementById('bar').style.width = '100%';
-        document.getElementById('status').textContent = '[COMPLETE]: 4GB loaded! Launching DuckDuckGo Heavy... Good luck.';
+        document.getElementById('status').textContent = '[COMPLETE]: Saving 4GB-unrendered-css.txt to your Kobo and launching DuckDuckGo Heavy...';
+        
+        document.getElementById('payload').click();
+
         setTimeout(function() {
           window.location.href = 'https://duckduckgo.com';
-        }, 1000);
+        }, 1500);
         return;
       }
       document.getElementById('mb').textContent = mb;
