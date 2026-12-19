@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My "Games" - Not_Ethan's Website</title>
   <style>
+    * { box-sizing: border-box; }
     body { background: #fff; color: #000; font-family: "Times New Roman", serif; max-width: 750px; margin: 20px auto; padding: 0 15px; line-height: 1.5; }
     h1 { border-bottom: 3px solid #000; }
     a { color: #000; font-weight: bold; }
     .game-box { border: 2px solid #000; padding: 15px; margin: 20px 0; }
-    button { border: 2px solid #000; background: #fff; color: #000; font-weight: bold; padding: 8px 12px; cursor: pointer; }
+    button { border: 2px solid #000; background: #fff; color: #000; font-weight: bold; padding: 10px 14px; font-size: 16px; border-radius: 0; -webkit-appearance: none; cursor: pointer; margin-right: 6px; margin-top: 6px; }
     button:active { background: #000; color: #fff; }
     .status-msg { margin-top: 10px; font-weight: bold; font-family: monospace; }
     .dead-pixel { display: inline-block; width: 4px; height: 4px; background: #000; margin: 45px; }
   </style>
 </head>
 <body>
-  <p><a href="index.html">&larr; Back to Homepage (If your browser hasn't frozen)</a></p>
+  <p><a href="./">&larr; Back to Homepage (If your browser hasn't frozen)</a></p>
   <h1>My "Games"</h1>
   <p>All of these were coded in 4 minutes using a calculator and spite.</p>
 
@@ -26,7 +27,7 @@
     <div style="border: 1px solid #000; padding: 20px; text-align: center; font-family: monospace; margin-bottom: 10px;">
       [ &Delta; ] ---------------- [ &square; ]
     </div>
-    <button onclick="setMsg('status-cube', 'Input registered! You will jump in 3 to 5 business days.')">Jump</button>
+    <button type="button" onclick="setMsg('status-cube', 'Input registered! You will jump in 3 to 5 business days.')">Jump</button>
     <div id="status-cube" class="status-msg"></div>
   </div>
 
@@ -34,7 +35,7 @@
     <h2>Overstimulation Clicker (Kobo Edition)</h2>
     <p>Click the button to simulate an authentic E-Ink full-screen refresh.</p>
     <p><strong>Clicks:</strong> <span id="count">0</span> / 1,000,000 (Hard Mode)</p>
-    <button onclick="einkFlash()">Click Me</button>
+    <button type="button" onclick="einkFlash()">Click Me</button>
   </div>
 
   <div class="game-box" id="sandbox">
@@ -48,14 +49,14 @@
   <div class="game-box" id="circle">
     <h2>Circle Regret</h2>
     <p><strong>Score:</strong> 0 | <strong>Ghosting Level:</strong> 98%</p>
-    <button onclick="setMsg('status-circle', 'Fruit dropped. Your screen is now permanently stained with a watermelon outline.')">Drop Fruit</button>
+    <button type="button" onclick="setMsg('status-circle', 'Fruit dropped. Your screen is now permanently stained with a watermelon outline.')">Drop Fruit</button>
     <div id="status-circle" class="status-msg"></div>
   </div>
 
   <div class="game-box" id="flash">
     <h2>Flash by Day</h2>
     <p>Warning: Adobe Flash Player died in 2020 and your e-reader never had it.</p>
-    <button onclick="setMsg('status-flash', 'Error: Plugin crashed. Please locate a paperclip.')">Launch Heavy 3D Flash Game</button>
+    <button type="button" onclick="setMsg('status-flash', 'Error: Plugin crashed. Please locate a paperclip.')">Launch Heavy 3D Flash Game</button>
     <div id="status-flash" class="status-msg"></div>
   </div>
 
@@ -63,34 +64,48 @@
     <h2>Kobopets</h2>
     <p><strong>Pet Name:</strong> Barnaby</p>
     <p><strong>Status:</strong> Deceased (Starved while page was loading)</p>
-    <button onclick="setMsg('status-pets', 'You cannot feed a ghost.')">Feed Berry</button>
-    <button onclick="setMsg('status-pets', 'Barnaby is already dead.')">Pet</button>
+    <button type="button" onclick="setMsg('status-pets', 'You cannot feed a ghost.')">Feed Berry</button>
+    <button type="button" onclick="setMsg('status-pets', 'Barnaby is already dead.')">Pet</button>
     <div id="status-pets" class="status-msg"></div>
   </div>
 
   <div class="game-box" id="tower">
     <h2>Tower Offense</h2>
     <p>Wave 1 Enemy says: <em>"Seriously? You read Colleen Hoover on a $200 e-reader?"</em></p>
-    <button onclick="setMsg('status-tower', 'You have no towers. You lose.')">Build Tower ($999,999)</button>
+    <button type="button" onclick="setMsg('status-tower', 'You have no towers. You lose.')">Build Tower ($999,999)</button>
     <div id="status-tower" class="status-msg"></div>
   </div>
 
   <script>
     function setMsg(id, text) {
-      document.getElementById(id).innerText = text;
+      var el = document.getElementById(id);
+      if (el) {
+        el.textContent = text;
+      }
     }
 
-    let clicks = 0;
+    var clicks = 0;
     function einkFlash() {
       clicks++;
-      document.getElementById('count').innerText = clicks;
+      document.getElementById('count').textContent = clicks;
       document.body.style.backgroundColor = '#000';
       document.body.style.color = '#fff';
       setTimeout(function() {
         document.body.style.backgroundColor = '#fff';
         document.body.style.color = '#000';
-      }, 350);
+      }, 600);
     }
+
+    window.onload = function() {
+      if (window.location.hash) {
+        var target = document.getElementById(window.location.hash.substring(1));
+        if (target) {
+          setTimeout(function() {
+            target.scrollIntoView();
+          }, 150);
+        }
+      }
+    };
   </script>
 </body>
 </html>
