@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kobocities: Ruin your own free website!</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #fff; color: #000; font-family: "Times New Roman", serif; max-width: 750px; margin: 20px auto; padding: 0 15px; line-height: 1.5; font-size: 16px; }
+    a { color: #000; font-weight: bold; }
+    .top-nav { border: 2px solid #000; padding: 8px 12px; margin-bottom: 15px; background: #f4f4f4; font-family: monospace; }
+    .top-nav a { margin-right: 12px; }
+    h1 { font-size: 2.2em; border-bottom: 3px solid #000; margin-bottom: 5px; }
+    h2 { font-size: 1.4em; border-bottom: 1px solid #000; margin-top: 25px; }
+    .box { border: 2px solid #000; padding: 15px; margin: 20px 0; }
+    label { display: block; font-weight: bold; margin-top: 10px; font-family: monospace; }
+    input, textarea { width: 100%; border: 2px solid #000; background: #fff; color: #000; padding: 8px; font-family: monospace; font-size: 16px; border-radius: 0; -webkit-appearance: none; margin-top: 4px; }
+    button { border: 2px solid #000; background: #fff; color: #000; font-family: monospace; font-size: 16px; font-weight: bold; padding: 8px 14px; border-radius: 0; -webkit-appearance: none; cursor: pointer; margin-top: 12px; margin-right: 6px; }
+    button:active { background: #000; color: #fff; }
+    .stats { display: table; width: 100%; border: 2px solid #000; margin: 20px 0; text-align: center; }
+    .stat-cell { display: table-cell; width: 33.3%; padding: 12px 5px; border-right: 2px solid #000; }
+    .stat-cell:last-child { border-right: none; }
+    .stat-num { font-size: 1.5em; font-weight: bold; font-family: monospace; display: block; }
+    .status { font-family: monospace; font-weight: bold; margin-top: 12px; padding: 8px; border: 1px dashed #000; background: #fafafa; }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav">
+    <a href="./">&larr; Not_Ethan's Home</a>
+    <a href="404">Websites (0)</a>
+    <a href="404">Outage Log</a>
+    <a href="lawsuit">Terms of Suffering</a>
+  </div>
+
+  <h1>Kobocities.org</h1>
+  <p><strong>Create your own broken website. Limited creativity, maximum screen ghosting.</strong></p>
+  <p>Kobocities is an anti-social network of <strong>0 working websites</strong> that are bringing back the lost frustration of the 1994 dial-up web. Host up to 5 sites that look like they were coded during a power outage!</p>
+
+  <div class="box">
+    <h2>Sign up for free (Regret guaranteed)</h2>
+    <label for="user">Username (.kobocities.pages.dev):</label>
+    <input type="text" id="user" placeholder="yourname">
+
+    <label for="pass">Password (will be posted publicly):</label>
+    <input type="text" id="pass" placeholder="password123">
+
+    <button type="button" onclick="fakeSignup()">Create My Broken Site</button>
+    <div id="signup-msg" class="status" style="display:none;"></div>
+  </div>
+
+  <div class="box">
+    <h2>Built-in AI HTML Destroyer</h2>
+    <p>Type your website code below. Our proprietary AI agent will actively help you by deleting it.</p>
+    <textarea id="editor" rows="5">&lt;h1&gt;My Awesome Kobo Blog&lt;/h1&gt;
+&lt;p&gt;Welcome to my corner of the internet!&lt;/p&gt;
+&lt;p&gt;Please sign my guestbook.&lt;/p&gt;</textarea>
+
+    <button type="button" onclick="ruinCode()">Save File</button>
+    <button type="button" onclick="ruinCode()">Ask AI to Fix</button>
+    <div id="ai-status" class="status">[AI Agent]: Waiting to erase your work...</div>
+  </div>
+
+  <h2>Our Mission: To make the web painful again</h2>
+  <ul>
+    <li><strong>HTML Editor, Right in Your E-Reader:</strong> Type 1 character every 4 seconds while your Kobo keyboard covers 80% of the screen.</li>
+    <li><strong>100% AI Data Selling:</strong> We immediately sell your unfinished HTML to sketchy data brokers for $0.0002.</li>
+    <li><strong>Slow Site Loading:</strong> Hosted on a single damp potato with zero CDN, zero caching, and guaranteed 308 redirect loops.</li>
+  </ul>
+
+  <div class="stats">
+    <div class="stat-cell">
+      <span class="stat-num">-14</span>
+      Site Hits
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">1</span>
+      Confused Visitor
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">9,402</span>
+      Files Deleted by AI
+    </div>
+  </div>
+
+  <script>
+    function fakeSignup() {
+      var u = document.getElementById('user').value || 'anonymous';
+      var box = document.getElementById('signup-msg');
+      box.style.display = 'block';
+      box.textContent = 'Account "' + u + '" created! All 5 of your site slots have already been deleted by our AI.';
+    }
+
+    function ruinCode() {
+      var ed = document.getElementById('editor');
+      var st = document.getElementById('ai-status');
+      var val = ed.value;
+      if (val.length > 15) {
+        ed.value = val.substring(0, Math.floor(val.length / 2));
+        st.textContent = '[AI Agent]: Notice how much faster it loads now that I deleted half your HTML?';
+      } else {
+        ed.value = '<!-- Deleted by Kobocities AI -->';
+        st.textContent = '[AI Agent]: Done! Your website is now completely blank and E-Ink optimized.';
+      }
+    }
+  </script>
+</body>
+</html>
