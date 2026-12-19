@@ -2,14 +2,80 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Kobochat - Definitely Not Phishing</title>
   <style>
-    body { background: #fff; color: #000; font-family: monospace; max-width: 750px; margin: 20px auto; padding: 0 15px; }
-    a { color: #000; font-weight: bold; }
-    .chat-window { border: 2px solid #000; height: 220px; padding: 10px; overflow-y: scroll; margin-bottom: 10px; }
-    input { border: 2px solid #000; padding: 5px; width: 70%; font-family: monospace; }
-    button { border: 2px solid #000; background: #fff; padding: 5px 10px; font-weight: bold; cursor: pointer; }
+    * {
+      box-sizing: border-box;
+    }
+    body { 
+      background: #fff; 
+      color: #000; 
+      font-family: monospace; 
+      max-width: 750px; 
+      margin: 15px auto; 
+      padding: 0 15px; 
+      font-size: 16px;
+    }
+    a { 
+      color: #000; 
+      font-weight: bold; 
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 1.4em;
+      margin: 10px 0;
+    }
+    .chat-window { 
+      border: 2px solid #000; 
+      min-height: 220px; 
+      padding: 10px; 
+      margin-bottom: 12px; 
+      word-wrap: break-word;
+    }
+    .chat-window p {
+      margin: 0 0 10px 0;
+    }
+    .chat-window p:last-child {
+      margin-bottom: 0;
+    }
+    /* Table layout prevents Kobo WebKit from wrapping the button onto a new line */
+    .input-row {
+      display: table;
+      width: 100%;
+    }
+    .input-cell {
+      display: table-cell;
+      width: 100%;
+      padding-right: 8px;
+    }
+    .button-cell {
+      display: table-cell;
+      width: 1%;
+      white-space: nowrap;
+    }
+    input { 
+      border: 2px solid #000; 
+      background: #fff;
+      color: #000;
+      padding: 8px; 
+      width: 100%; 
+      font-family: monospace; 
+      font-size: 16px;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+    button { 
+      border: 2px solid #000; 
+      background: #fff; 
+      color: #000;
+      padding: 8px 14px; 
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold; 
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
   </style>
 </head>
 <body>
@@ -24,17 +90,32 @@
     <p><strong>Mom:</strong> Ethan get off your Kobo and eat dinner.</p>
   </div>
 
-  <input type="text" id="msg" placeholder="Type message to send to your mom...">
-  <button onclick="sendMsg()">Send</button>
+  <div class="input-row">
+    <div class="input-cell">
+      <input type="text" id="msg" placeholder="Message Mom...">
+    </div>
+    <div class="button-cell">
+      <button type="button" onclick="sendMsg()">Send</button>
+    </div>
+  </div>
 
   <script>
     function sendMsg() {
-      const input = document.getElementById('msg');
+      var input = document.getElementById('msg');
       if (!input.value) return;
-      const chat = document.getElementById('chat');
-      chat.innerHTML += `<p><strong>You (Forwarded to Mom):</strong> ${input.value}</p>`;
-      chat.innerHTML += `<p><strong>[System Error]:</strong> Server caught fire. Reconnecting in 48 hours...</p>`;
+      var chat = document.getElementById('chat');
+      
+      var userP = document.createElement('p');
+      userP.innerHTML = '<strong>You (Forwarded to Mom):</strong> ';
+      userP.appendChild(document.createTextNode(input.value));
+      chat.appendChild(userP);
+
+      var errP = document.createElement('p');
+      errP.innerHTML = '<strong>[System Error]:</strong> Server caught fire. Reconnecting in 48 hours...';
+      chat.appendChild(errP);
+
       input.value = '';
+      window.scrollTo(0, document.body.scrollHeight);
     }
   </script>
 </body>
