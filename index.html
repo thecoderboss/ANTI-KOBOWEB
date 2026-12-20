@@ -128,13 +128,30 @@
       <h3>&#9888; KOBOCHAT IS DOWN AGAIN!!! &#9888;</h3>
       <p>The old owner of kobochat, #hacker[*,_,*], gave up on it. And now I have too.</p>
       <p>Sorry for the convenience. <a href="kobochat">Broken link here.</a></p>
-      <button type="button" class="close-btn" onclick="document.getElementById('kobo-popup').style.display='none';">Oooo sounds terriiiiiible I'll brick my Kobo right now!!!</button>
+      <button type="button" class="close-btn" onclick="closeKoboPopup()">Oooo sounds terriiiiiible I'll brick my Kobo right now!!!</button>
     </div>
   </div>
 
   <div class="comment">
     I showed this website to my lawyer and he told me to unplug my Kobo immediately.
   </div>
-  
+  <script>
+    function closeKoboPopup() {
+      try {
+        sessionStorage.setItem("kobo_popup_closed", "true");
+      } catch(e) { /* Fallback for strict Kobo privacy settings */ }
+      document.getElementById("kobo-popup").style.display = "none";
+    }
+
+    function checkKoboPopupState() {
+      try {
+        if (sessionStorage.getItem("kobo_popup_closed") === "true") {
+          document.getElementById("kobo-popup").style.display = "none";
+        }
+      } catch(e) { /* Show popup safely if storage is blocked */ }
+    }
+
+    checkKoboPopupState();
+  </script>
 </body>
 </html>
