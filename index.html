@@ -20,8 +20,43 @@
     .report-box input[type="text"], .report-box textarea { width: 95%; border: 2px solid #000000; padding: 5px; font-family: monospace; font-size: 1em; background-color: #ffffff; color: #000000; }
     .report-box button { margin-top: 15px; padding: 8px 15px; border: 2px solid #000000; background-color: #ffffff; color: #000000; font-weight: bold; font-size: 1em; cursor: pointer; }
     .report-box button:active { background-color: #000000; color: #ffffff; }
-    .status-msg { margin-top: 10px; font-weight: bold; font-family: monospace; }
-    .announcement { border: 3px solid #000000; padding: 15px; margin-top: 25px; text-align: center; }
+    .status-msg { margin-top: 10px; font-weight: bold; font-family: monospace; }    
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.85);
+      z-index: 999;
+      padding: 20px 15px;
+    }
+    .announcement-modal {
+      border: 4px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      max-width: 500px;
+      margin: 60px auto 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .close-btn {
+      margin-top: 15px;
+      padding: 8px 16px;
+      border: 2px solid #000000;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 0;
+      -webkit-appearance: none;
+      cursor: pointer;
+    }
+    .close-btn:active {
+      background-color: #000000;
+      color: #ffffff;
+    }
     .comment { font-style: italic; margin-top: 20px; padding: 10px; border-left: 4px solid #000000; }
   </style>
 </head>
@@ -85,10 +120,13 @@
     </form>
   </div>
 
-  <div class="announcement">
-    <h3>KOBOCHAT IS DOWN AGAIN!!!</h3>
-    <p>The old owner of kobochat, #hacker[*,_,*], gave up on it. And now I have too.</p>
-    <p>Sorry for the convenience. <a href="kobochat">Broken link here.</a></p>
+  <div class="modal-backdrop" id="kobo-popup">
+    <div class="announcement-modal">
+      <h3>&#9888; KOBOCHAT IS DOWN AGAIN!!! &#9888;</h3>
+      <p>The old owner of kobochat, #hacker[*,_,*], gave up on it. And now I have too.</p>
+      <p>Sorry for the convenience. <a href="kobochat">Broken link here.</a></p>
+      <button type="button" class="close-btn" onclick="document.getElementById('kobo-popup').style.display='none';">[ X ] Close Warning</button>
+    </div>
   </div>
 
   <div class="comment">
