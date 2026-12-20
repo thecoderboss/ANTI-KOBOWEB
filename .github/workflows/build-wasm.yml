@@ -1,0 +1,13 @@
+name: Build Parody WASM
+on: [push, workflow_dispatch]
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh repo clone raysan5/raylib /tmp/raylib -- --depth 1 && make -C /tmp/raylib/src PLATFORM=PLATFORM_WEB
+      - run: for f in src/*.cpp; do [ -f "$f" ] && emcc "$f" -o "$(basename "$f" .cpp).html" -Os -I/tmp/raylib/src /tmp/raylib/src/libraylib.a -s USE_GLFW=3 -s ASYNCIFY -s MIN_SAFARI_VERSION=90000 -DPLATFORM_WEB --shell-file src/shell.html; done
+      - run: git config user.name "bot" && git config user.email "bot@https://github.com" && git add *.html *.js *.wasm && git commit -m "build" && git push || true
