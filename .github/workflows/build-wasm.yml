@@ -12,7 +12,7 @@ jobs:
       - run: |
           for f in src/*.cpp; do
             if [ -f "$f" ]; then
-              emcc "$f" -o "$(basename "$f" .cpp).html" -Os -I/tmp/raylib/src -L/tmp/raylib/src -lraylib -s USE_GLFW=3 -s ASYNCIFY -s MIN_SAFARI_VERSION=90000 -DPLATFORM_WEB --shell-file src/shell.html
+              emcc "$f" -o "$(basename "$f" .cpp).html" -Os -I/tmp/raylib/src -L/tmp/raylib/src -lraylib -s USE_GLFW=3 -s ASYNCIFY -DPLATFORM_WEB --shell-file src/shell.html
             fi
           done
       - run: git config user.name "bot" && git config user.email "bot@https://github.com" && git add *.html *.js *.wasm && git commit -m "build" && git push || true
