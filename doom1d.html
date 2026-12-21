@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Doom 1D (In Glorious 3D)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #fff; color: #000; font-family: monospace; max-width: 750px; margin: 15px auto; padding: 0 15px; text-align: center; font-size: 16px; }
+    a { color: #000; font-weight: bold; }
+    canvas { border: 3px solid #000; background: #fff; width: 100%; max-width: 480px; height: auto; display: block; margin: 12px auto; }
+    .controls { display: table; width: 100%; max-width: 480px; margin: 0 auto; }
+    .cell { display: table-cell; width: 33.3%; padding: 0 4px; }
+    button { border: 2px solid #000; background: #fff; color: #000; font-family: monospace; font-size: 16px; font-weight: bold; padding: 12px 6px; width: 100%; border-radius: 0; -webkit-appearance: none; cursor: pointer; }
+    button:active { background: #000; color: #fff; }
+  </style>
+</head>
+<body>
+  <p style="text-align:left;"><a href="./">&larr; Back to Not_Ethan's Website</a></p>
+  <h2>DOOM 1D (3D RAYCASTING ENGINE)</h2>
+  <p><em>2 entire dimensions removed for maximum E-Ink performance.</em></p>
+
+  <canvas id="c" width="480" height="240"></canvas>
+
+  <div class="controls">
+    <div class="cell"><button type="button" onclick="turn(-0.22)">&larr; TURN</button></div>
+    <div class="cell"><button type="button" onclick="shoot()">[ SHOOT ]</button></div>
+    <div class="cell"><button type="button" onclick="turn(0.22)">TURN &rarr;</button></div>
+  </div>
+
+  <script>
+    var canvas = document.getElementById("c");
+    var ctx = canvas.getContext("2d");
+    var W = 480, H = 240;
+
+    var playerAngle = 0;
+    var enemyAngle = 0.25;
+    var enemyDist = 14.0;
+    var kills = 0, hp = 100, flash = 0, dead = false;
+
+    function turn(da) {
+      if (dead) return;
+      playerAngle += da;
+    }
+
+    function shoot() {
+      if (dead) {
+        dead = false; hp = 100; kills = 0; enemyDist = 14.0; playerAngle = 0; enemyAngle = 0.2;
+        return;
+      }
+      flash = 2;
+      // Check if player's 1D crosshair aligns with the 3D enemy's 1D angle
+      var diff = Math.abs(playerAngle - enemyAngle);
+      if (diff < 0.22) {
+        kills++;
+        enemyDist = 14.0;
+        enemyAngle = playerAngle + (Math.random() * 1.4 - 0.7);
+      }
+    }
+
+    document.onkeydown = function(e) {
+      if (e.keyCode === 37 || e.keyCode === 65) turn(-0.22);
+      if (e.keyCode === 39 || e.keyCode === 68) turn(0.22);
+      if (e.keyCode === 32) shoot();
+    };
+
+    function tick() {
+      if (!dead) {
+        enemyDist -= 0.28 + (kills * 0.03);
+        if (enemyDist <= 1.0) {
+          hp -= 25;
+          enemyDist = 12.0;
+          enemyAngle = playerAngle + (Math.random() * 1.2 - 0.6);
+          if (hp <= 0) { hp = 0; dead = true; }
+        }
+      }
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#000000";
+      ctx.fillStyle = "#000000";
+
+      // The entire 1D world: one single horizontal horizon line
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, H / 2);
+      ctx.lineTo(W, H / 2);
+      ctx.stroke();
+
+      // Project the 3D enemy onto the 1D horizon line
+      var relAngle = enemyAngle - playerAngle;
+      var screenX = W / 2 + (relAngle * 260);
+      var lineWidth = Math.min(180, Math.max(6, 220 / enemyDist));
+
+      if (!dead && screenX > -100 && screenX < W + 100) {
+        // Enemy is literally a thicker black segment on the 1D line!
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(screenX - lineWidth / 2, H / 2);
+        ctx.lineTo(screenX + lineWidth / 2, H / 2);
+        ctx.stroke();
+      }
+
+      // 1D Crosshair tick in center
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, H / 2 - 14);
+      ctx.lineTo(W / 2, H / 2 + 14);
+      ctx.stroke();
+
+      // Muzzle flash line
+      if (flash > 0) {
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, H);
+        ctx.lineTo(W / 2, H / 2);
+        ctx.stroke();
+        flash--;
+      }
+
+      ctx.font = "bold 15px monospace";
+      ctx.fillText("HP: " + hp + "%  |  1D KILLS: " + kills + "  |  DIST: " + enemyDist.toFixed(1) + "m", 12, 24);
+      if (dead) {
+        ctx.fillText("FLATLINED! TAP [ SHOOT ] TO RESPAWN", 75, 175);
+      }
+    }
+
+    setInterval(tick, 120);
+  </script>
+</body>
+</html>
