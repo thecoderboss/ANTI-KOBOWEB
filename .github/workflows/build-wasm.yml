@@ -1,5 +1,10 @@
 name: Build Parody WASM
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths:
+      - "src/*.cpp"
+      - "src/shell.html"
+  workflow_dispatch:
 permissions: { contents: write }
 jobs:
   build:
