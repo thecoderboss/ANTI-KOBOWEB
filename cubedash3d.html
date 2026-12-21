@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Cube Crash 3D (E-Ink Engine)</title>
+  <title>Cube Crash 3D (E-Ink Compatible)</title>
   <style>
     * { box-sizing: border-box; }
     body { background: #fff; color: #000; font-family: monospace; max-width: 750px; margin: 15px auto; padding: 0 15px; text-align: center; font-size: 16px; }
@@ -15,10 +15,10 @@
 </head>
 <body>
   <p style="text-align:left;"><a href="./">&larr; Back to Not_Ethan's Website</a></p>
-  <h2>CUBE CRASH 3D (Pure ES5 Wireframe)</h2>
+  <h2>CUBE CRASH 3D (E-INK MODE)</h2>
 
   <canvas id="c" width="480" height="320"></canvas>
-  <button type="button" id="btn" onclick="handleTap()">[ TAP HERE OR CANVAS TO JUMP ]</button>
+  <button type="button" id="btn" onclick="handleTap()">[ TAP TO JUMP ]</button>
 
   <script>
     var canvas = document.getElementById("c");
@@ -26,10 +26,40 @@
     var W = 480, H = 320;
 
     var cubeY = 0, velY = 0, spin = 0;
-    var spikeZ = 16, gridOffset = 0;
-    var score = 0, dead = false;
+    var gridOffset = 0, speed = 0.65;
+    var score = 0, best = 0, dead = false;
+    var obstacles = [];
 
-    // 3D -> 2D Perspective Projection
+    function spawnWave(zPos) {
+      // 0 = single spike, 1 = double spike, 2 = tall monolith, 3 = floating ceiling spike (stay low!)
+      var pattern = Math.floor(Math.random() * 4);
+      if (score < 2) pattern = 0; // First 2 jumps are single spikes
+
+      if (pattern === 0) {
+        obstacles.push({ z: zPos, type: "spike", h: 1.35, y: 0 });
+      } else if (pattern === 1) {
+        obstacles.push({ z: zPos, type: "spike", h: 1.3, y: 0 });
+        obstacles.push({ z: zPos + 1.3, type: "spike", h: 1.3, y: 0 });
+      } else if (pattern === 2) {
+        obstacles.push({ z: zPos, type: "block", h: 1.65, y: 0 });
+      } else {
+        // Floating ceiling hazard: jumping hits it!
+        obstacles.push({ z: zPos, type: "ceiling", h: 1.4, y: 1.35 });
+      }
+    }
+
+    function resetGame() {
+      dead = false;
+      score = 0;
+      speed = 0.65;
+      cubeY = 0;
+      velY = 0;
+      spin = 0;
+      obstacles = [];
+      spawnWave(15);
+      spawnWave(27);
+    }
+
     function project(x, y, z) {
       var camY = 2.6, camZ = -4.5, fov = 340;
       var dz = z - camZ;
@@ -51,8 +81,8 @@
       ctx.stroke();
     }
 
-    function drawWireCube(cx, cy, cz, size, angle) {
-      var h = size / 2;
+    function drawWireCube(cx, cy, cz, sx, sy, sz, angle) {
+      var hx = sx / 2, hy = sy / 2, hz = sz / 2;
       var cosA = Math.cos(angle), sinA = Math.sin(angle);
       var pts = [];
       var signs = [
@@ -60,10 +90,9 @@
         [-1,-1, 1], [1,-1, 1], [1,1, 1], [-1,1, 1]
       ];
       for (var i = 0; i < 8; i++) {
-        var lx = signs[i][0] * h;
-        var ly = signs[i][1] * h;
-        var lz = signs[i][2] * h;
-        // Rotate around X axis for forward flip
+        var lx = signs[i][0] * hx;
+        var ly = signs[i][1] * hy;
+        var lz = signs[i][2] * hz;
         var ry = ly * cosA - lz * sinA;
         var rz = ly * sinA + lz * cosA;
         pts.push(project(cx + lx, cy + ry, cz + rz));
@@ -83,13 +112,15 @@
       ctx.stroke();
     }
 
-    function drawWirePyramid(cx, cz, base, height) {
+    function drawWirePyramid(cx, baseY, cz, base, height, inverted) {
       var h = base / 2;
-      var top = project(cx, height, cz);
-      var c0 = project(cx - h, 0, cz - h);
-      var c1 = project(cx + h, 0, cz - h);
-      var c2 = project(cx + h, 0, cz + h);
-      var c3 = project(cx - h, 0, cz + h);
+      var tipY = inverted ? baseY : baseY + height;
+      var ringY = inverted ? baseY + height : baseY;
+      var top = project(cx, tipY, cz);
+      var c0 = project(cx - h, ringY, cz - h);
+      var c1 = project(cx + h, ringY, cz - h);
+      var c2 = project(cx + h, ringY, cz + h);
+      var c3 = project(cx - h, ringY, cz + h);
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(c0.x, c0.y); ctx.lineTo(c1.x, c1.y);
@@ -103,14 +134,9 @@
 
     function handleTap() {
       if (dead) {
-        dead = false;
-        score = 0;
-        spikeZ = 16;
-        cubeY = 0;
-        velY = 0;
-        spin = 0;
+        resetGame();
       } else if (cubeY <= 0.01) {
-        velY = 0.48;
+        velY = 0.56; // Snappier jump to clear double spikes & monoliths
       }
     }
 
@@ -123,18 +149,47 @@
       if (!dead) {
         if (cubeY > 0 || velY > 0) {
           cubeY += velY;
-          velY -= 0.045;
-          spin += 0.22;
+          velY -= 0.068; // Faster gravity for tighter jump arcs
+          spin += 0.28;
           if (cubeY <= 0) { cubeY = 0; velY = 0; spin = 0; }
         }
-        spikeZ -= 0.55;
-        gridOffset = (gridOffset + 0.55) % 2;
-        if (spikeZ < -2.5) {
-          spikeZ = 16;
-          score++;
+
+        // Speed gradually ramps up as score climbs
+        speed = 0.65 + (score * 0.025);
+        if (speed > 1.35) speed = 1.35;
+
+        gridOffset = (gridOffset + speed) % 2;
+
+        for (var i = obstacles.length - 1; i >= 0; i--) {
+          var ob = obstacles[i];
+          ob.z -= speed;
+
+          // Tight collision box check
+          if (ob.z > -0.65 && ob.z < 0.65) {
+            if (ob.type === "ceiling") {
+              // Player top is cubeY + 1.0; hits ceiling spike if jumping
+              if (cubeY + 0.95 > ob.y) dead = true;
+            } else {
+              // Ground spike or tall monolith
+              if (cubeY < ob.h - 0.15) dead = true;
+            }
+          }
+
+          if (ob.z < -2.5) {
+            obstacles.splice(i, 1);
+            score++;
+            if (score > best) best = score;
+          }
         }
-        if (spikeZ > -0.65 && spikeZ < 0.65 && cubeY < 1.15) {
-          dead = true;
+
+        // Spawn next wave when farthest obstacle gets close enough
+        var maxZ = 0;
+        for (var j = 0; j < obstacles.length; j++) {
+          if (obstacles[j].z > maxZ) maxZ = obstacles[j].z;
+        }
+        if (maxZ < 15) {
+          var gap = 10 + Math.floor(Math.random() * 5);
+          spawnWave(maxZ + gap);
         }
       }
 
@@ -144,32 +199,45 @@
       ctx.strokeStyle = "#000000";
       ctx.fillStyle = "#000000";
 
-      // 3D scrolling floor track
+      // 3D floor track
       for (var lx = -3; lx <= 3; lx += 1.5) {
-        drawLine3D(lx, 0, -2, lx, 0, 18, 1);
+        drawLine3D(lx, 0, -2, lx, 0, 20, 1);
       }
-      for (var lz = 0; lz < 18; lz += 2) {
+      for (var lz = 0; lz < 20; lz += 2) {
         drawLine3D(-3, 0, lz - gridOffset, 3, 0, lz - gridOffset, 1);
       }
 
-      // 3D Spike & Spinning Player Cube
-      drawWirePyramid(0, spikeZ, 1.1, 1.3);
-      drawWireCube(0, 0.5 + cubeY, 0, 1.0, spin);
+      // Render obstacles far-to-near
+      for (var k = obstacles.length - 1; k >= 0; k--) {
+        var o = obstacles[k];
+        if (o.type === "spike") {
+          drawWirePyramid(0, 0, o.z, 1.05, o.h, false);
+        } else if (o.type === "block") {
+          drawWireCube(0, o.h / 2, o.z, 1.1, o.h, 1.1, 0);
+        } else if (o.type === "ceiling") {
+          drawWirePyramid(0, o.y, o.z, 1.2, o.h, true);
+        }
+      }
+
+      // Spinning player cube
+      drawWireCube(0, 0.5 + cubeY, 0, 1.0, 1.0, 1.0, spin);
 
       // HUD
       ctx.font = "bold 16px monospace";
-      ctx.fillText("SCORE: " + score + "  |  3D E-INK ENGINE", 12, 24);
+      ctx.fillText("SCORE: " + score + "  |  BEST: " + best + "  |  SPD: " + speed.toFixed(2) + "x", 12, 24);
+
       if (dead) {
         ctx.fillStyle = "#ffffff";
-        ctx.fillRect(55, 125, 370, 55);
-        ctx.strokeRect(55, 125, 370, 55);
+        ctx.fillRect(45, 120, 390, 62);
+        ctx.strokeRect(45, 120, 390, 62);
         ctx.fillStyle = "#000000";
-        ctx.fillText("CRASHED! TAP TO REBOOT CUBE", 85, 158);
+        ctx.fillText("WRECKED! SCORE: " + score + " (BEST: " + best + ")", 85, 146);
+        ctx.fillText("TAP TO RETRY", 175, 168);
       }
     }
 
-    // 8 FPS keeps E-Ink responsive without freezing Kobo WebKit
-    setInterval(tick, 125);
+    resetGame();
+    setInterval(tick, 110);
   </script>
 </body>
 </html>
