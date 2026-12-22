@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Cube Crash 3D (E-Ink Compatible)</title>
+  <title>Cube Crash 3D (E-Ink Mode)</title>
   <style>
     * { box-sizing: border-box; }
     body { background: #fff; color: #000; font-family: monospace; max-width: 750px; margin: 15px auto; padding: 0 15px; text-align: center; font-size: 16px; }
@@ -26,38 +26,38 @@
     var W = 480, H = 320;
 
     var cubeY = 0, velY = 0, spin = 0;
-    var gridOffset = 0, speed = 0.65;
+    var gridOffset = 0, speed = 0.45;
     var score = 0, best = 0, dead = false;
     var obstacles = [];
 
     function spawnWave(zPos) {
-      // 0 = single spike, 1 = double spike, 2 = tall monolith, 3 = floating ceiling spike (stay low!)
-      var pattern = Math.floor(Math.random() * 4);
-      if (score < 2) pattern = 0; // First 2 jumps are single spikes
+      // Gradual difficulty: start with single spikes, introduce double & ceiling spikes after score 4
+      var maxPattern = (score < 4) ? 1 : (score < 8 ? 3 : 4);
+      var pattern = Math.floor(Math.random() * maxPattern);
 
       if (pattern === 0) {
-        obstacles.push({ z: zPos, type: "spike", h: 1.35, y: 0 });
+        obstacles.push({ z: zPos, type: "spike", h: 1.15, y: 0 });
       } else if (pattern === 1) {
-        obstacles.push({ z: zPos, type: "spike", h: 1.3, y: 0 });
-        obstacles.push({ z: zPos + 1.3, type: "spike", h: 1.3, y: 0 });
+        obstacles.push({ z: zPos, type: "spike", h: 1.1, y: 0 });
+        obstacles.push({ z: zPos + 1.1, type: "spike", h: 1.1, y: 0 });
       } else if (pattern === 2) {
-        obstacles.push({ z: zPos, type: "block", h: 1.65, y: 0 });
+        // High floating ceiling hazard: plenty of room underneath, only hits high jumps
+        obstacles.push({ z: zPos, type: "ceiling", h: 1.2, y: 1.55 });
       } else {
-        // Floating ceiling hazard: jumping hits it!
-        obstacles.push({ z: zPos, type: "ceiling", h: 1.4, y: 1.35 });
+        obstacles.push({ z: zPos, type: "block", h: 1.35, y: 0 });
       }
     }
 
     function resetGame() {
       dead = false;
       score = 0;
-      speed = 0.65;
+      speed = 0.45;
       cubeY = 0;
       velY = 0;
       spin = 0;
       obstacles = [];
-      spawnWave(15);
-      spawnWave(27);
+      spawnWave(17);
+      spawnWave(32);
     }
 
     function project(x, y, z) {
@@ -135,8 +135,10 @@
     function handleTap() {
       if (dead) {
         resetGame();
-      } else if (cubeY <= 0.01) {
-        velY = 0.56; // Snappier jump to clear double spikes & monoliths
+      } else if (cubeY <= 0.12) {
+        // Allows early input buffering right before landing!
+        cubeY = 0;
+        velY = 0.56;
       }
     }
 
@@ -149,14 +151,14 @@
       if (!dead) {
         if (cubeY > 0 || velY > 0) {
           cubeY += velY;
-          velY -= 0.068; // Faster gravity for tighter jump arcs
-          spin += 0.28;
+          velY -= 0.048; // Floatier hang-time so jumps clear double spikes easily
+          spin += 0.22;
           if (cubeY <= 0) { cubeY = 0; velY = 0; spin = 0; }
         }
 
-        // Speed gradually ramps up as score climbs
-        speed = 0.65 + (score * 0.025);
-        if (speed > 1.35) speed = 1.35;
+        // Gentler speed ramp
+        speed = 0.45 + (score * 0.015);
+        if (speed > 0.95) speed = 0.95;
 
         gridOffset = (gridOffset + speed) % 2;
 
@@ -164,14 +166,12 @@
           var ob = obstacles[i];
           ob.z -= speed;
 
-          // Tight collision box check
-          if (ob.z > -0.65 && ob.z < 0.65) {
+          // Forgiving hitbox so grazing the tip of a pyramid doesn't kill you
+          if (ob.z > -0.45 && ob.z < 0.45) {
             if (ob.type === "ceiling") {
-              // Player top is cubeY + 1.0; hits ceiling spike if jumping
-              if (cubeY + 0.95 > ob.y) dead = true;
+              if (cubeY + 0.85 > ob.y) dead = true;
             } else {
-              // Ground spike or tall monolith
-              if (cubeY < ob.h - 0.15) dead = true;
+              if (cubeY < ob.h - 0.35) dead = true;
             }
           }
 
@@ -182,13 +182,12 @@
           }
         }
 
-        // Spawn next wave when farthest obstacle gets close enough
         var maxZ = 0;
         for (var j = 0; j < obstacles.length; j++) {
           if (obstacles[j].z > maxZ) maxZ = obstacles[j].z;
         }
-        if (maxZ < 15) {
-          var gap = 10 + Math.floor(Math.random() * 5);
+        if (maxZ < 17) {
+          var gap = 14 + Math.floor(Math.random() * 5);
           spawnWave(maxZ + gap);
         }
       }
@@ -211,11 +210,11 @@
       for (var k = obstacles.length - 1; k >= 0; k--) {
         var o = obstacles[k];
         if (o.type === "spike") {
-          drawWirePyramid(0, 0, o.z, 1.05, o.h, false);
+          drawWirePyramid(0, 0, o.z, 1.0, o.h, false);
         } else if (o.type === "block") {
-          drawWireCube(0, o.h / 2, o.z, 1.1, o.h, 1.1, 0);
+          drawWireCube(0, o.h / 2, o.z, 1.05, o.h, 1.05, 0);
         } else if (o.type === "ceiling") {
-          drawWirePyramid(0, o.y, o.z, 1.2, o.h, true);
+          drawWirePyramid(0, o.y, o.z, 1.15, o.h, true);
         }
       }
 
@@ -224,7 +223,7 @@
 
       // HUD
       ctx.font = "bold 16px monospace";
-      ctx.fillText("SCORE: " + score + "  |  BEST: " + best + "  |  SPD: " + speed.toFixed(2) + "x", 12, 24);
+      ctx.fillText("SCORE: " + score + "  |  BEST: " + best + "  |  SPD: " + (speed / 0.45).toFixed(2) + "x", 12, 24);
 
       if (dead) {
         ctx.fillStyle = "#ffffff";
@@ -237,7 +236,7 @@
     }
 
     resetGame();
-    setInterval(tick, 110);
+    setInterval(tick, 115);
   </script>
 </body>
 </html>
